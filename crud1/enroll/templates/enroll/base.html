@@ -1,0 +1,58 @@
+
+<!DOCTYPE html> {% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'enroll/css/bootstrap.min.css' %}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark text-white">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">CRUD</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/javascript_validation">Javascript Validation</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/item_list">Ajax CRUD</a>
+              </li>
+            
+              
+            
+              </ul>
+            <h1 class="m-auto">Welcome to Home Page </h1>
+            {% if user.is_authenicated %}
+            <a class="btn btn-outline-success mt-1 mx-2">hello,{{user.username}}!</p>
+            <a class="btn btn-outline-danger"href="{% url 'logout'%}">Logout</a>
+            {% else %}
+            <a class="btn btn-outline-info mx-2"href="{% url 'signup'%}">Sign Up</a>
+            <a class="btn btn-outline-success"href="{% url 'login'%}">Login</a>
+            {% endif %}
+
+
+             </div>
+        </div>
+      </nav>
+    <div class="container mt-5">
+        <h2 class="text-center alert alert-danger">Function Base View Model form CRUD</h2>
+        {% block content %} {% endblock content %}
+    </div>
+
+
+    <script src="{% static 'enroll/js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+
+</html>
